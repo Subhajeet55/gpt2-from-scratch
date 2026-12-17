@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Starter kit demo — UI/UX design library</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <script>
+    // Apply a saved theme before first paint; fall back to the system theme if storage is unavailable.
+    try {
+      const saved = localStorage.getItem('ds-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (error) {
+      /* storage blocked — follow the system preference */
+    }
+  </script>
+  <style>
+    .brand {
+      font: var(--ds-typography-title-sm);
+      color: var(--ds-color-text-primary);
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      gap: var(--ds-space-4);
+      padding-block: var(--ds-space-12) var(--ds-space-4);
+    }
+
+    main {
+      padding-block-end: var(--ds-space-16);
+    }
+
+    #demo-form {
+      max-inline-size: 36rem;
+    }
+
+    .theme-select {
+      inline-size: auto;
+    }
+
+    .skeleton--row {
+      block-size: 4.5rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="top-bar">
+    <div class="container top-bar__inner">
+      <a class="brand" href="#main">Campus UI</a>
+      <nav aria-label="Main">
+        <ul class="top-nav">
+          <li><a href="#buttons" aria-current="page">Components</a></li>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#feedback">Feedback</a></li>
+        </ul>
+      </nav>
+      <div>
+        <label class="visually-hidden" for="theme">Theme</label>
+        <select class="select theme-select" id="theme">
+          <option value="system">System theme</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="container stack-lg">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="caption text-secondary">UI/UX design library · starter kit</p>
+      <h1 id="page-title" class="display">Accessible components from one set of tokens</h1>
+      <p class="text-secondary">Every colour pair on this page meets WCAG 2.2 AA in light and dark themes, every control has a target of at least 44&nbsp;px, and keyboard focus is always visible.</p>
+      <div class="cluster">
+        <a class="button" href="#forms">Try the form</a>
+        <button class="button button--outline" type="button" id="show-toast">Show a toast</button>
+      </div>
+    </section>
+
+    <section id="buttons" aria-labelledby="buttons-title" class="stack">
+      <h2 id="buttons-title">Buttons and chips</h2>
+      <div class="cluster">
+        <button class="button" type="button">Primary</button>
+        <button class="button button--secondary" type="button">Secondary</button>
+        <button class="button button--outline" type="button">Outline</button>
+        <button class="button button--ghost" type="button">Ghost</button>
+        <button class="button button--danger" type="button">Delete</button>
+        <button class="button" type="button" aria-busy="true">Saving</button>
+        <button class="button" type="button" disabled>Disabled</button>
+        <button class="icon-button" type="button" aria-label="Add to favourites">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cluster" role="group" aria-label="Filter by semester">
+        <button class="chip" type="button" aria-pressed="true">Odd semester</button>
+        <button class="chip" type="button" aria-pressed="false">Even semester</button>
+      </div>
+    </section>
+
+    <section id="forms" aria-labelledby="forms-title" class="stack">
+      <h2 id="forms-title">Form with validation</h2>
+      <form id="demo-form" class="card stack" novalidate>
+        <div class="alert alert--danger" id="error-summary" role="alert" tabindex="-1" hidden>
+          <p class="alert__title">There is a problem</p>
+          <ul></ul>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="name">Full name</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" required>
+          <p class="field__error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="phone">Mobile number</label>
+          <p class="field__hint" id="phone-hint">10 digits, for example 98765 43210</p>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-hint" required>
+          <p class="field__error" id="phone-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="course">Elective</label>
+          <select class="select" id="course" name="course" required>
+            <option value="">Choose an elective</option>
+            <option>UX Research Methods</option>
+            <option>Human-Computer Interaction</option>
+            <option>Data Visualisation</option>
+          </select>
+          <p class="field__error" id="course-error" hidden></p>
+        </div>
+
+        <fieldset class="choice-group">
+          <legend>Semester</legend>
+          <label class="choice"><input type="radio" name="semester" value="odd" checked> Odd semester</label>
+          <label class="choice"><input type="radio" name="semester" value="even"> Even semester</label>
+        </fieldset>
+
+        <label class="choice"><input type="checkbox" name="updates"> Email me about new electives</label>
+        <label class="switch"><input type="checkbox" role="switch" name="reminders" checked> Class reminders</label>
+
+        <div class="cluster">
+          <button class="button" type="submit">Register</button>
+          <button class="button button--ghost" type="reset">Clear form</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="cards" aria-labelledby="cards-title" class="stack">
+      <h2 id="cards-title">Cards</h2>
+      <div class="auto-grid">
+        <article class="card">
+          <span class="badge badge--success">Seats open</span>
+          <h3 class="card__title"><a class="card__link" href="#cards">UX Research Methods</a></h3>
+          <p class="card__meta">6 weeks · Prof. Rao · 24 seats left</p>
+        </article>
+        <article class="card">
+          <span class="badge badge--warning">Few seats</span>
+          <h3 class="card__title"><a class="card__link" href="#cards">Human-Computer Interaction</a></h3>
+          <p class="card__meta">8 weeks · Dr. Sen · 3 seats left</p>
+        </article>
+        <article class="card">
+          <span class="badge badge--danger">Full</span>
+          <h3 class="card__title"><a class="card__link" href="#cards">Data Visualisation</a></h3>
+          <p class="card__meta">6 weeks · Prof. Iyer · Waitlist open</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="lists" aria-labelledby="lists-title" class="stack">
+      <h2 id="lists-title">Lists</h2>
+      <ul class="list">
+        <li class="list__item">
+          <svg class="list__leading" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v14H4z"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+          <div class="list__content">
+            <a class="list__link list__title" href="#lists">Timetable</a>
+            <span class="list__supporting">Lab schedule changed on 4 November</span>
+          </div>
+          <span class="list__trailing">New</span>
+        </li>
+        <li class="list__item">
+          <svg class="list__leading" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6"/></svg>
+          <div class="list__content">
+            <a class="list__link list__title" href="#lists">Assignments</a>
+            <span class="list__supporting">2 due this week</span>
+          </div>
+          <span class="list__trailing">Next: Fri</span>
+        </li>
+        <li class="list__item">
+          <svg class="list__leading" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          <div class="list__content">
+            <a class="list__link list__title" href="#lists">Attendance</a>
+            <span class="list__supporting">86% this semester</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="feedback" aria-labelledby="feedback-title" class="stack">
+      <h2 id="feedback-title">Feedback</h2>
+      <div class="alert alert--success">
+        <p class="alert__title">Registration saved</p>
+        <p>We'll email you a confirmation.</p>
+      </div>
+      <div class="alert alert--warning">
+        <p class="alert__title">Deadline today</p>
+        <p>Elective registration closes at 5 PM.</p>
+      </div>
+      <div class="alert">
+        <p class="alert__title">New timetable</p>
+        <p>The lab schedule changed on 4 November.</p>
+      </div>
+      <div class="cluster">
+        <button class="button button--outline" type="button" id="open-dialog" aria-haspopup="dialog">Drop an elective…</button>
+      </div>
+      <dialog class="dialog" id="demo-dialog" aria-labelledby="dialog-title">
+        <h2 id="dialog-title">Drop this elective?</h2>
+        <p>You'll lose your seat in UX Research Methods. You can register again if seats are available.</p>
+        <form method="dialog" class="dialog__actions">
+          <button class="button button--ghost" type="submit" value="cancel">Keep elective</button>
+          <button class="button button--danger" type="submit" value="drop">Drop elective</button>
+        </form>
+      </dialog>
+    </section>
+
+    <section id="tabs" aria-labelledby="tabs-title" class="stack">
+      <h2 id="tabs-title">Tabs</h2>
+      <div class="tabs">
+        <div role="tablist" aria-label="Course details">
+          <button type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview">Overview</button>
+          <button type="button" role="tab" id="tab-syllabus" aria-selected="false" aria-controls="panel-syllabus" tabindex="-1">Syllabus</button>
+          <button type="button" role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews</button>
+        </div>
+        <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+          <p>Learn to plan studies, interview users and run usability tests.</p>
+        </div>
+        <div role="tabpanel" id="panel-syllabus" aria-labelledby="tab-syllabus" tabindex="0" hidden>
+          <p>Week 1: research questions. Week 2: interviews. Week 3: usability testing.</p>
+        </div>
+        <div role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden>
+          <p>"Practical and well paced." — student review</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" aria-labelledby="data-title" class="stack">
+      <h2 id="data-title">Table and loading state</h2>
+      <section class="table-wrap" tabindex="0" aria-labelledby="fees-caption">
+        <table class="table">
+          <caption id="fees-caption">Hostel fees, 2026–27</caption>
+          <thead>
+            <tr>
+              <th scope="col">Block</th>
+              <th scope="col" class="num">Annual fee (₹)</th>
+              <th scope="col" class="num">Rooms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Teesta</th><td class="num">72,000</td><td class="num">120</td></tr>
+            <tr><th scope="row">Kanchenjunga</th><td class="num">84,500</td><td class="num">96</td></tr>
+            <tr><th scope="row">Rangit</th><td class="num">68,250</td><td class="num">140</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="stack" aria-busy="true">
+        <p class="visually-hidden" role="status">Loading notices…</p>
+        <span class="skeleton skeleton--row"></span>
+        <span class="skeleton skeleton--row"></span>
+      </div>
+    </section>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="container">
+    <p class="caption text-secondary">Built with the UI/UX design library starter kit: tokens.css, base.css and components.css.</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Mobile">
+    <ul>
+      <li>
+        <a href="#buttons" aria-current="page">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M4 10h16"/></svg>
+          Components
+        </a>
+      </li>
+      <li>
+        <a href="#forms">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          Forms
+        </a>
+      </li>
+      <li>
+        <a href="#feedback">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6z"/><path d="M10 20h4"/></svg>
+          Feedback
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    // Theme switcher: system (default), light or dark — remembered when storage is available.
+    const themeSelect = document.getElementById('theme');
+    themeSelect.value = document.documentElement.dataset.theme || 'system';
+    themeSelect.addEventListener('change', () => {
+      const value = themeSelect.value;
+      if (value === 'system') delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = value;
+      try {
+        if (value === 'system') localStorage.removeItem('ds-theme');
+        else localStorage.setItem('ds-theme', value);
+      } catch (error) {
+        /* storage unavailable — the choice lasts for this page view */
+      }
+    });
+
+    // Toast: announced politely, with an Undo action, removed after 8 seconds.
+    const toastRegion = document.getElementById('toast-region');
+    function showToast(message, actionLabel, onAction) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      const text = document.createElement('span');
+      text.textContent = message;
+      toast.append(text);
+      if (actionLabel) {
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.textContent = actionLabel;
+        action.addEventListener('click', () => {
+          onAction();
+          toast.remove();
+        });
+        toast.append(action);
+      }
+      toastRegion.append(toast);
+      window.setTimeout(() => toast.remove(), 8000);
+    }
+    document.getElementById('show-toast').addEventListener('click', () => {
+      showToast('Notice archived', 'Undo', () => showToast('Notice restored'));
+    });
+
+    // Chips toggle aria-pressed.
+    document.querySelectorAll('.chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
+      });
+    });
+
+    // Dialog: native <dialog> handles focus, Esc and the inert background.
+    const dialog = document.getElementById('demo-dialog');
+    const opener = document.getElementById('open-dialog');
+    opener.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('close', () => {
+      opener.focus();
+      if (dialog.returnValue === 'drop') showToast('Elective dropped', 'Undo', () => showToast('Elective restored'));
+    });
+
+    // Tabs (ARIA Authoring Practices pattern with automatic activation).
+    const tablist = document.querySelector('[role="tablist"]');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    function selectTab(tab) {
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+      });
+      tab.focus();
+    }
+    tablist.addEventListener('click', (event) => {
+      const tab = event.target.closest('[role="tab"]');
+      if (tab) selectTab(tab);
+    });
+    tablist.addEventListener('keydown', (event) => {
+      const i = tabs.indexOf(document.activeElement);
+      const targets = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
+      if (i >= 0 && event.key in targets) {
+        event.preventDefault();
+        selectTab(tabs[targets[event.key]]);
+      }
+    });
+
+    // Form validation: after blur and on submit, with a linked error summary.
+    const form = document.getElementById('demo-form');
+    const summary = document.getElementById('error-summary');
+    const rules = {
+      name: (v) => (v.trim() ? '' : 'Enter your full name'),
+      phone: (v) => (/^\d{10}$/.test(v.replace(/[\s-]/g, '')) ? '' : 'Enter a 10-digit mobile number'),
+      course: (v) => (v ? '' : 'Choose an elective'),
+    };
+    function setError(id, message) {
+      const input = document.getElementById(id);
+      const error = document.getElementById(`${id}-error`);
+      const hint = document.getElementById(`${id}-hint`);
+      error.textContent = message;
+      error.hidden = !message;
+      input.setAttribute('aria-invalid', String(Boolean(message)));
+      input.setAttribute('aria-describedby', [hint && hint.id, message && error.id].filter(Boolean).join(' '));
+    }
+    Object.keys(rules).forEach((id) => {
+      const input = document.getElementById(id);
+      input.addEventListener('blur', () => {
+        if (input.value) setError(id, rules[id](input.value));
+      });
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const failures = Object.entries(rules)
+        .map(([id, check]) => ({ id, message: check(document.getElementById(id).value) }))
+        .filter((f) => f.message);
+      Object.keys(rules).forEach((id) => setError(id, (failures.find((f) => f.id === id) || {}).message || ''));
+      if (failures.length) {
+        summary.querySelector('ul').innerHTML = failures.map((f) => `<li><a href="#${f.id}">${f.message}</a></li>`).join('');
+        summary.hidden = false;
+        summary.focus();
+      } else {
+        summary.hidden = true;
+        form.reset();
+        showToast('Registered for your elective');
+      }
+    });
+    form.addEventListener('reset', () => {
+      summary.hidden = true;
+      Object.keys(rules).forEach((id) => setError(id, ''));
+    });
+  </script>
+</body>
+</html>

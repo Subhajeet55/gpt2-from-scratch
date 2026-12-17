@@ -1,0 +1,95 @@
+/*
+ * Tailwind CSS v4 theme mapped to the starter kit tokens.
+ *
+ * In your main stylesheet:
+ *   @import "tailwindcss";
+ *   @import "./tokens.css";
+ *   @import "./tailwind-theme.css";
+ *
+ * Utilities then follow the tokens — and switch automatically with the light/dark theme:
+ *   bg-primary text-on-primary rounded-md shadow-2 text-title font-sans ring-ring
+ * Tailwind's default spacing unit (0.25rem) already matches the 4px token scale (p-4 = 1rem = --ds-space-4).
+ */
+@theme inline {
+  /* Surfaces and text */
+  --color-surface: var(--ds-color-surface-default);
+  --color-surface-raised: var(--ds-color-surface-raised);
+  --color-surface-muted: var(--ds-color-surface-muted);
+  --color-surface-inverse: var(--ds-color-surface-inverse);
+  --color-fg: var(--ds-color-text-primary);
+  --color-fg-muted: var(--ds-color-text-secondary);
+  --color-fg-inverse: var(--ds-color-text-inverse);
+  --color-link: var(--ds-color-text-link);
+
+  /* Actions */
+  --color-primary: var(--ds-color-action-primary-default);
+  --color-primary-hover: var(--ds-color-action-primary-hover);
+  --color-primary-pressed: var(--ds-color-action-primary-pressed);
+  --color-on-primary: var(--ds-color-text-on-action);
+  --color-secondary: var(--ds-color-action-secondary-default);
+  --color-secondary-hover: var(--ds-color-action-secondary-hover);
+  --color-on-secondary: var(--ds-color-action-secondary-text);
+  --color-danger: var(--ds-color-action-danger-default);
+  --color-danger-hover: var(--ds-color-action-danger-hover);
+  --color-on-danger: var(--ds-color-action-danger-text);
+
+  /* Borders and focus */
+  --color-line: var(--ds-color-border-default);
+  --color-line-strong: var(--ds-color-border-strong);
+  --color-ring: var(--ds-color-focus-ring);
+  --color-scrim: var(--ds-color-overlay-scrim);
+
+  /* Status */
+  --color-success-surface: var(--ds-color-status-success-surface);
+  --color-success: var(--ds-color-status-success-text);
+  --color-success-solid: var(--ds-color-status-success-solid);
+  --color-on-success-solid: var(--ds-color-status-success-on-solid);
+  --color-warning-surface: var(--ds-color-status-warning-surface);
+  --color-warning: var(--ds-color-status-warning-text);
+  --color-warning-solid: var(--ds-color-status-warning-solid);
+  --color-on-warning-solid: var(--ds-color-status-warning-on-solid);
+  --color-danger-surface: var(--ds-color-status-danger-surface);
+  --color-danger-text: var(--ds-color-status-danger-text);
+  --color-danger-solid: var(--ds-color-status-danger-solid);
+  --color-on-danger-solid: var(--ds-color-status-danger-on-solid);
+  --color-info-surface: var(--ds-color-status-info-surface);
+  --color-info: var(--ds-color-status-info-text);
+  --color-info-solid: var(--ds-color-status-info-solid);
+  --color-on-info-solid: var(--ds-color-status-info-on-solid);
+
+  /* Shape and depth */
+  --radius-xs: var(--ds-radius-xs);
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --shadow-1: var(--ds-elevation-1);
+  --shadow-2: var(--ds-elevation-2);
+  --shadow-3: var(--ds-elevation-3);
+
+  /* Typography */
+  --font-sans: var(--ds-font-family-sans);
+  --font-mono: var(--ds-font-family-mono);
+  --text-display: var(--ds-font-size-display);
+  --text-display--line-height: var(--ds-font-line-height-display);
+  --text-headline: var(--ds-font-size-headline);
+  --text-headline--line-height: var(--ds-font-line-height-headline);
+  --text-title: var(--ds-font-size-title);
+  --text-title--line-height: var(--ds-font-line-height-title);
+  --text-title-sm: var(--ds-font-size-title-sm);
+  --text-title-sm--line-height: var(--ds-font-line-height-title-sm);
+  --text-body: var(--ds-font-size-body);
+  --text-body--line-height: var(--ds-font-line-height-body);
+  --text-body-sm: var(--ds-font-size-body-sm);
+  --text-body-sm--line-height: var(--ds-font-line-height-body-sm);
+  --text-label: var(--ds-font-size-label);
+  --text-label--line-height: var(--ds-font-line-height-label);
+  --text-caption: var(--ds-font-size-caption);
+  --text-caption--line-height: var(--ds-font-line-height-caption);
+
+  /* Motion */
+  --ease-standard: var(--ds-easing-standard);
+  --ease-emphasized: var(--ds-easing-emphasized);
+  --ease-decelerate: var(--ds-easing-decelerate);
+  --ease-accelerate: var(--ds-easing-accelerate);
+}

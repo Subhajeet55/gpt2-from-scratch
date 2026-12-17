@@ -1,0 +1,19 @@
+# Model weights are too large for GitHub; the loss logs are kept
+checkpoints/*
+!checkpoints/*_log.txt
+*.pt
+
+# Recreated by prepare_char.py and prepare_fineweb.py
+data/
+
+# Personal documents
+output/
+report/
+
+__pycache__/
+.vscode/
+.env
+.streamlit/secrets.toml
+gpt2-env/
+.venv/
+sft_log.txt

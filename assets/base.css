@@ -1,0 +1,220 @@
+/*
+ * Starter kit — base styles.
+ * Load after tokens.css:  <link rel="stylesheet" href="tokens.css"> <link rel="stylesheet" href="base.css">
+ */
+
+/* ---------- Modern reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5rem; /* keeps anchor targets and focused elements clear of sticky headers (WCAG 2.4.11) */
+  accent-color: var(--ds-color-action-primary-default);
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font: var(--ds-typography-body);
+  letter-spacing: var(--ds-typography-body-tracking);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-surface-default);
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img,
+video {
+  block-size: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4,
+p,
+li {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+  max-inline-size: 70ch;
+}
+
+.display {
+  font: var(--ds-typography-display);
+  letter-spacing: var(--ds-typography-display-tracking);
+}
+
+h1,
+.headline {
+  font: var(--ds-typography-headline);
+  letter-spacing: var(--ds-typography-headline-tracking);
+}
+
+h2,
+.title {
+  font: var(--ds-typography-title);
+  letter-spacing: var(--ds-typography-title-tracking);
+}
+
+h3,
+.title-sm {
+  font: var(--ds-typography-title-sm);
+  letter-spacing: var(--ds-typography-title-sm-tracking);
+}
+
+.body-sm {
+  font: var(--ds-typography-body-sm);
+}
+
+.label {
+  font: var(--ds-typography-label);
+  letter-spacing: var(--ds-typography-label-tracking);
+}
+
+small,
+.caption {
+  font: var(--ds-typography-caption);
+  letter-spacing: var(--ds-typography-caption-tracking);
+}
+
+.text-secondary {
+  color: var(--ds-color-text-secondary);
+}
+
+a {
+  color: var(--ds-color-text-link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+code,
+kbd {
+  font-family: var(--ds-font-family-mono);
+  font-size: 0.9em;
+}
+
+/* ---------- Focus, selection ---------- */
+:focus-visible {
+  outline: var(--ds-size-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-size-focus-ring-offset);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ds-color-action-primary-default) 28%, transparent);
+}
+
+/* ---------- Utilities ---------- */
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 100;
+  inset-inline-start: var(--ds-space-4);
+  top: -100px;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface-raised);
+  color: var(--ds-color-text-link);
+  font: var(--ds-typography-label);
+  box-shadow: var(--ds-elevation-2);
+}
+
+.skip-link:focus {
+  top: var(--ds-space-4);
+}
+
+.container {
+  inline-size: min(100% - 2 * var(--ds-space-4), 72rem);
+  margin-inline: auto;
+}
+
+.stack > * + * {
+  margin-block-start: var(--ds-space-4);
+}
+
+.stack-lg > * + * {
+  margin-block-start: var(--ds-space-8);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+  align-items: center;
+}
+
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: var(--ds-space-6);
+}
+
+/* ---------- User preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

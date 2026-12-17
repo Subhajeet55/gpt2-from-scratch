@@ -1,0 +1,10 @@
+torch>=2.3
+numpy
+tiktoken
+datasets
+transformers
+tqdm
+requests
+matplotlib
+streamlit
+modal
